@@ -5,6 +5,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Fixed
+
+- Fix an overflow in the buffer length on 32-bit targets for inputs crossing the 2 GiB address (#37).
+
 ## 0.2.4
 
 ### Added
