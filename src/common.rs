@@ -21,7 +21,7 @@ impl<'a> AsciiStr<'a> {
     }
 
     pub fn len(&self) -> isize {
-        self.end as isize - self.ptr as isize
+        isize::wrapping_sub(self.end as isize, self.ptr as isize)
     }
 
     /// # Safety
@@ -260,6 +260,18 @@ impl AdjustedMantissa {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_len_across_sign_boundary() {
+        // The pointers are never dereferenced, so this runs on any target.
+        let ptr = ptr::null::<u8>().wrapping_add(isize::max_value() as usize - 3);
+        let string = AsciiStr {
+            ptr,
+            end: ptr.wrapping_add(8),
+            _marker: PhantomData,
+        };
+        assert_eq!(string.len(), 8);
+    }
 
     #[test]
     fn test_read_write_u64() {
